@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /auth
+Allow: /api/media
+Disallow: /api/
+Disallow: /_serverFn/
+Disallow: /busca
+
+Sitemap: https://investebtc.com.br/sitemap-index.xml

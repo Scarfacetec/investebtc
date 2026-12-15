@@ -1,0 +1,47 @@
+-- Regional cities are scoped independently of the financial market taxonomy.
+ALTER TABLE cities ADD COLUMN portal TEXT NOT NULL DEFAULT 'investebtc';
+CREATE INDEX IF NOT EXISTS cities_portal_order_idx ON cities(portal,active,sort_order);
+INSERT OR IGNORE INTO categories (id,name,slug,sort_order,active,home_count,show_on_home,portal,created_at) VALUES
+('abc24-empregos','Empregos','abc24-empregos',7,1,6,1,'abc24horas',datetime('now')),
+('abc24-politica','Política','abc24-politica',3,1,6,1,'abc24horas',datetime('now'));
+INSERT OR IGNORE INTO cities(id,name,slug,region,sort_order,active,portal,created_at) VALUES
+('abc24-city-aruja','Arujá','abc24-aruja','Grande São Paulo',100,1,'abc24horas',datetime('now')),
+('abc24-city-barueri','Barueri','abc24-barueri','Grande São Paulo',101,1,'abc24horas',datetime('now')),
+('abc24-city-biritiba-mirim','Biritiba Mirim','abc24-biritiba-mirim','Grande São Paulo',102,1,'abc24horas',datetime('now')),
+('abc24-city-caieiras','Caieiras','abc24-caieiras','Grande São Paulo',103,1,'abc24horas',datetime('now')),
+('abc24-city-cajamar','Cajamar','abc24-cajamar','Grande São Paulo',104,1,'abc24horas',datetime('now')),
+('abc24-city-carapicuiba','Carapicuíba','abc24-carapicuiba','Grande São Paulo',105,1,'abc24horas',datetime('now')),
+('abc24-city-cotia','Cotia','abc24-cotia','Grande São Paulo',106,1,'abc24horas',datetime('now')),
+('abc24-city-diadema','Diadema','abc24-diadema','Grande ABC',17,1,'abc24horas',datetime('now')),
+('abc24-city-embu-das-artes','Embu das Artes','abc24-embu-das-artes','Grande São Paulo',108,1,'abc24horas',datetime('now')),
+('abc24-city-embu-guacu','Embu-Guaçu','abc24-embu-guacu','Grande São Paulo',109,1,'abc24horas',datetime('now')),
+('abc24-city-ferraz-de-vasconcelos','Ferraz de Vasconcelos','abc24-ferraz-de-vasconcelos','Grande São Paulo',110,1,'abc24horas',datetime('now')),
+('abc24-city-francisco-morato','Francisco Morato','abc24-francisco-morato','Grande São Paulo',111,1,'abc24horas',datetime('now')),
+('abc24-city-franco-da-rocha','Franco da Rocha','abc24-franco-da-rocha','Grande São Paulo',112,1,'abc24horas',datetime('now')),
+('abc24-city-guararema','Guararema','abc24-guararema','Grande São Paulo',113,1,'abc24horas',datetime('now')),
+('abc24-city-guarulhos','Guarulhos','abc24-guarulhos','Grande São Paulo',114,1,'abc24horas',datetime('now')),
+('abc24-city-itapecerica-da-serra','Itapecerica da Serra','abc24-itapecerica-da-serra','Grande São Paulo',115,1,'abc24horas',datetime('now')),
+('abc24-city-itapevi','Itapevi','abc24-itapevi','Grande São Paulo',116,1,'abc24horas',datetime('now')),
+('abc24-city-itaquaquecetuba','Itaquaquecetuba','abc24-itaquaquecetuba','Grande São Paulo',117,1,'abc24horas',datetime('now')),
+('abc24-city-jandira','Jandira','abc24-jandira','Grande São Paulo',118,1,'abc24horas',datetime('now')),
+('abc24-city-juquitiba','Juquitiba','abc24-juquitiba','Grande São Paulo',119,1,'abc24horas',datetime('now')),
+('abc24-city-mairipora','Mairiporã','abc24-mairipora','Grande São Paulo',120,1,'abc24horas',datetime('now')),
+('abc24-city-maua','Mauá','abc24-maua','Grande ABC',31,1,'abc24horas',datetime('now')),
+('abc24-city-mogi-das-cruzes','Mogi das Cruzes','abc24-mogi-das-cruzes','Grande São Paulo',122,1,'abc24horas',datetime('now')),
+('abc24-city-osasco','Osasco','abc24-osasco','Grande São Paulo',123,1,'abc24horas',datetime('now')),
+('abc24-city-pirapora-do-bom-jesus','Pirapora do Bom Jesus','abc24-pirapora-do-bom-jesus','Grande São Paulo',124,1,'abc24horas',datetime('now')),
+('abc24-city-poa','Poá','abc24-poa','Grande São Paulo',125,1,'abc24horas',datetime('now')),
+('abc24-city-ribeirao-pires','Ribeirão Pires','abc24-ribeirao-pires','Grande ABC',1,1,'abc24horas',datetime('now')),
+('abc24-city-rio-grande-da-serra','Rio Grande da Serra','abc24-rio-grande-da-serra','Grande ABC',2,1,'abc24horas',datetime('now')),
+('abc24-city-salesopolis','Salesópolis','abc24-salesopolis','Grande São Paulo',128,1,'abc24horas',datetime('now')),
+('abc24-city-santa-isabel','Santa Isabel','abc24-santa-isabel','Grande São Paulo',129,1,'abc24horas',datetime('now')),
+('abc24-city-santana-de-parnaiba','Santana de Parnaíba','abc24-santana-de-parnaiba','Grande São Paulo',130,1,'abc24horas',datetime('now')),
+('abc24-city-santo-andre','Santo André','abc24-santo-andre','Grande ABC',41,1,'abc24horas',datetime('now')),
+('abc24-city-sao-bernardo-do-campo','São Bernardo do Campo','abc24-sao-bernardo-do-campo','Grande ABC',42,1,'abc24horas',datetime('now')),
+('abc24-city-sao-caetano-do-sul','São Caetano do Sul','abc24-sao-caetano-do-sul','Grande ABC',43,1,'abc24horas',datetime('now')),
+('abc24-city-sao-lourenco-da-serra','São Lourenço da Serra','abc24-sao-lourenco-da-serra','Grande São Paulo',134,1,'abc24horas',datetime('now')),
+('abc24-city-sao-paulo','São Paulo','abc24-sao-paulo','Grande São Paulo',135,1,'abc24horas',datetime('now')),
+('abc24-city-suzano','Suzano','abc24-suzano','Grande São Paulo',136,1,'abc24horas',datetime('now')),
+('abc24-city-taboao-da-serra','Taboão da Serra','abc24-taboao-da-serra','Grande São Paulo',137,1,'abc24horas',datetime('now')),
+('abc24-city-vargem-grande-paulista','Vargem Grande Paulista','abc24-vargem-grande-paulista','Grande São Paulo',138,1,'abc24horas',datetime('now'));
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "investbtc",
+  "compatibility_date": "2026-10-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": { "crons": ["0 * * * *", "*/5 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "investbtc", "database_id": "39555c69-c80d-49b7-8bfa-f96725c42363", "migrations_dir": "./migrations" }],
+  "kv_namespaces": [{ "binding": "SESSIONS", "id": "c940412459c54751a7a869e91450f9de" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "investbtc-media" }]
+}
+

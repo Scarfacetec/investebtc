@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-labelledby="title">
+  <title id="title">Invest BTC</title>
+  <defs>
+    <linearGradient id="btc" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#06c755"/><stop offset=".58" stop-color="#a4e92d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8c3d3"/></linearGradient>
+  </defs>
+  <path fill="url(#silver)" d="M29 29h62c26 0 42 9 42 25 0 10-6 18-18 22 17 4 25 13 25 27 0 20-18 31-47 31H29V29zm29 18v21h30c10 0 15-4 15-11s-5-10-15-10H58zm0 40v26h34c12 0 18-4 18-13 0-8-6-13-18-13H58z"/>
+  <path fill="url(#silver)" d="M14 29h25v105H14zM50 24h46v17H50z"/>
+  <path fill="url(#btc)" d="M9 139C79 118 119 83 165 19l16 11-2-27-26 10 16 7C126 80 82 113 9 139z"/>
+  <path fill="#f6f8fb" d="M205 45h22l22 59h-21l-12-38-12 38h-20l21-59zm51 0h19v59h-19zm31 0h20l25 32V45h19v59h-19l-26-33v33h-19zm75 0h20l25 32V45h19v59h-19l-26-33v33h-19z"/>
+  <path fill="url(#btc)" d="M443 45h48c24 0 38 10 38 27 0 10-5 18-15 22 12 3 18 11 18 23 0 19-15 29-41 29h-48V45zm20 16v25h24c12 0 18-4 18-13s-6-12-18-12h-24zm0 40v28h27c13 0 20-5 20-14s-7-14-20-14h-27z"/>
+  <path fill="url(#btc)" d="M532 45h22v59h-22z"/>
+</svg>
