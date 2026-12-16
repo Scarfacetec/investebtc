@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getPage, getSidebarLatest } from "@/lib/public.functions";
 import { PostCard } from "@/components/site/PostCard";
 import { EconomicCalendar } from "@/components/site/EconomicCalendar";
+import { newsBrand, serializeJsonLd } from "@/lib/news-seo";
 import { previewBrand, socialPreviewMeta } from "@/lib/social-preview";
 
 export const Route = createFileRoute("/pagina/$slug")({
@@ -37,12 +38,12 @@ export const Route = createFileRoute("/pagina/$slug")({
       ...socialPreviewMeta({abc,title,description,path}),
       ...(calendar || corePage ? [{name:"robots",content:"index,follow,max-image-preview:large"},{property:"og:locale",content:"pt_BR"}] : []),
     ], links: [{ rel: "canonical", href: `${brand.base}${path}` }],
-    ...(calendar || corePage ? {scripts:[{type:"application/ld+json",children:JSON.stringify({
+    ...(calendar || corePage ? {scripts:[{type:"application/ld+json",children:serializeJsonLd({
       "@context":"https://schema.org",
       "@graph":[
         {"@type":calendar?"CollectionPage":loaderData?.page.slug === "sobre"?"AboutPage":"WebPage","@id":`${brand.base}${path}#webpage`,url:`${brand.base}${path}`,name:title,description,inLanguage:"pt-BR",
           isPartOf:{"@type":"WebSite",name:"InvesteBTC",url:`${brand.base}/`},
-          publisher:{"@type":"Organization",name:"InvesteBTC",legalName:"Investe Btc News",taxID:"57.598.154/0001-44",url:`${brand.base}/`,logo:{"@type":"ImageObject",url:`${brand.base}/investbtc-logo.webp`}},
+          publisher:newsBrand().publisher,
           primaryImageOfPage:{"@type":"ImageObject",url:brand.image,width:1200,height:630},
           breadcrumb:{"@id":`${brand.base}${path}#breadcrumb`},
           about:(calendar?["Calendário econômico do Brasil","Calendário econômico dos Estados Unidos","Bitcoin","Ethereum","Dólar","Ibovespa","Copom","Federal Reserve"]:loaderData?.page.slug === "sobre-criptomoedas"?["Criptomoedas","Bitcoin","Ethereum","Segurança de carteiras"]:[t]).map(name=>({"@type":"Thing",name}))},
@@ -51,7 +52,7 @@ export const Route = createFileRoute("/pagina/$slug")({
           {"@type":"ListItem",position:2,name:t,item:`${brand.base}${path}`}
         ]}
       ]
-    }).replace(/</g,"\\u003c")}]} : {}) };
+    })}]} : {}) };
   },
   component: () => {
     const { page: p, latest } = Route.useLoaderData();

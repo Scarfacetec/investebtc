@@ -15,7 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      - run: bun run test
       - run: bun run build
+      - run: bun scripts/check-social-runtime.mjs
       - run: bunx wrangler deploy --config .output/server/wrangler.json
         env:
+          CLOUDFLARE_ACCOUNT_ID: 6cd39d0d19c1e05597397a71cbda9951
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

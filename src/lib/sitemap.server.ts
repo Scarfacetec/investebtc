@@ -21,7 +21,7 @@ const xml = (value: string) =>
     (char) =>
       ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" })[char] ?? char,
   );
-const cleanTitle = (value: string) => value.replace(/\s+/g, " ").trim().slice(0, 110);
+const cleanTitle = (value: string) => value.replace(/\s+/g, " ").trim();
 const route = (...parts: string[]) =>
   absoluteUrl(`/${parts.map((part) => encodeURIComponent(part)).join("/")}`);
 

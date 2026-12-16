@@ -103,3 +103,10 @@ export function useAnalyticsConsent() {
   },[]);
   return allowed;
 }
+
+export function trackPublicEvent(name:'contact_click'|'contact_request_prepared'|'share_click',channel:string){
+  if(typeof window==='undefined'||isPrivatePath(location.pathname)||!readCookieChoice()?.analytics)return;
+  const allowed=name==='share_click'?['wa','fb','ig','x','copy']:['whatsapp','phone','email'];
+  if(!allowed.includes(channel))return;
+  (window as TrackingWindow).gtag?.('event',name,{channel,send_to:GA_ID,page_location:location.origin+location.pathname});
+}

@@ -21,6 +21,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { absoluteUrl } from "@/lib/format";
 import { getPortalIdentity } from "@/lib/public.functions";
 import { previewBrand } from "@/lib/social-preview";
+import { PublicInteractions } from "@/components/site/PublicInteractions";
 import { ConsentManager } from "@/components/site/ConsentManager";
 
 function NotFoundComponent() {
@@ -59,7 +60,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "google-adsense-account", content: "ca-pub-7192404808117122" },
-      ...(loaderData === "abc24horas" ? [{ name: "google-site-verification", content: "tTqsFgw2bXtQ-J4Ayux4ihD7MkM-lwi5V8n7o9Q5X0g" }] : []),
+      { name: "google-site-verification", content: "tTqsFgw2bXtQ-J4Ayux4ihD7MkM-lwi5V8n7o9Q5X0g" },
+      { name: "robots", content: "max-image-preview:large,max-snippet:-1,max-video-preview:-1" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: loaderData === "abc24horas" ? "ABC 24 Horas — Notícias do Grande ABC" : "InvesteBTC — Criptomoedas, mercados e investimentos" },
       { name: "description", content: loaderData === "abc24horas" ? "Notícias do Grande ABC, Ribeirão Pires, Rio Grande da Serra e região." : "Informação para decisões que movem o seu patrimônio. Criptomoedas, mercados, economia e tecnologia." },
@@ -122,6 +124,7 @@ function RootComponent() {
           {abc ? <AbcFooter /> : <Footer />}
         </div>
       )}
+      {!abc && !bare && <PublicInteractions />}
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

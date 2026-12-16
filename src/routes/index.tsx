@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { formatDateTime, SITE } from "@/lib/format";
 import { absoluteUrl } from "@/lib/format";
 import { previewBrand, socialPreviewMeta } from "@/lib/social-preview";
+import { homeSchema, serializeJsonLd } from "@/lib/news-seo";
 import { ABC_URL, ABC_DESCRIPTION, abcOrganization } from "@/lib/abc-seo";
 
 export const Route = createFileRoute("/")({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/")({
     return {
       meta:[{title},{name:"description",content:description},...socialPreviewMeta({abc,title,description,path:"/"})],
       links:[{rel:"canonical",href:brand.base+"/"}],
-      ...(abc ? {scripts:[{type:"application/ld+json",children:JSON.stringify(abcOrganization)}]} : {}),
+      scripts:[{type:"application/ld+json",children:serializeJsonLd(abc ? abcOrganization : homeSchema(description))}],
     };
   },
   loader: () => getHome(),

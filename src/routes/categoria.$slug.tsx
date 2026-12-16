@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getListing } from "@/lib/public.functions";
 import { Listing } from "@/components/site/Listing";
 import { absoluteUrl } from "@/lib/format";
+import { collectionSchema, serializeJsonLd } from "@/lib/news-seo";
 import { socialPreviewMeta } from "@/lib/social-preview";
 
 export const Route = createFileRoute("/categoria/$slug")({
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/categoria/$slug")({
       { name: "description", content: abc ? `Notícias de ${n} no Grande ABC, Ribeirão Pires e Rio Grande da Serra. Acompanhe no ABC 24 Horas.` : `Últimas notícias e análises de ${n} na InvesteBTC.` },
       ...socialPreviewMeta({abc,title:`${n} — ${site}`,description:`Últimas notícias de ${n}.`,path:url}),
       ...(!loaderData?.posts.length ? [{ name: "robots", content: "noindex,follow" }] : []),
-    ], links: [{ rel: "canonical", href: url }] };
+    ], links: [{ rel: "canonical", href: url }], scripts:[{type:"application/ld+json",children:serializeJsonLd(collectionSchema(n,url,loaderData?.posts??[],abc))}] };
   },
   component: () => {
     const r = Route.useLoaderData();

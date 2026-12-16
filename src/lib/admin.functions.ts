@@ -425,16 +425,16 @@ export const deleteAdminPost = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db, portal } = await newsDb();
     const post = await db
-      .prepare(`SELECT slug,status,published_at FROM posts WHERE id=? ${portal ? "AND portal=?" : ""}`)
+      .prepare(`SELECT slug,status,published_at,portal FROM posts WHERE id=? ${portal ? "AND portal=?" : ""}`)
       .bind(data.id, ...(portal ? [portal] : []))
-      .first<{ slug: string; status: string; published_at: string | null }>();
+      .first<{ slug: string; status: string; published_at: string | null; portal:string }>();
     if (!post) throw new Error("Notícia não encontrada ou acesso não autorizado.");
     await db.batch([
       db.prepare("DELETE FROM posts_search WHERE post_id=?").bind(data.id),
       db.prepare("DELETE FROM posts WHERE id=?").bind(data.id),
     ]);
     if (post && post.status !== "draft" && post.published_at && new Date(post.published_at) <= new Date())
-      await notifyIndexNow(articlePath(post.slug));
+      await notifyIndexNow(articlePath(post.slug),post.portal);
   });
 export const toggleAdminPost = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
@@ -712,8 +712,8 @@ export const saveAdminPost = createServerFn({ method: "POST" })
       previous && previous.status !== "draft" && previous.published_at && new Date(previous.published_at) <= new Date(),
     );
     const isPublic = data.status !== "draft" && Boolean(data.publishedAt) && new Date(data.publishedAt!) <= new Date();
-    if (wasPublic && previous!.slug !== data.slug) await notifyIndexNow(articlePath(previous!.slug));
-    if (wasPublic || isPublic) await notifyIndexNow(articlePath(data.slug));
+    if (wasPublic && previous!.slug !== data.slug) await notifyIndexNow(articlePath(previous!.slug),previous!.portal);
+    if (wasPublic || isPublic) await notifyIndexNow(articlePath(data.slug),targetPortal);
     return { id };
   });
 

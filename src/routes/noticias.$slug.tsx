@@ -4,11 +4,12 @@ import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { getPost } from "@/lib/public.functions";
 import { registerPostView } from "@/lib/public.actions";
-import { useAnalyticsConsent } from "@/lib/cookie-consent";
+import { useAnalyticsConsent, trackPublicEvent } from "@/lib/cookie-consent";
 import { PostCard, TagBadge } from "@/components/site/PostCard";
 import { BannerSlot } from "@/components/site/BannerSlot";
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { absoluteUrl, formatDateTime, youtubeEmbed, isVideoFile, responsiveMediaUrl, WEEKLY_CRYPTO_TAG } from "@/lib/format";
+import { articleSchema, serializeJsonLd } from "@/lib/news-seo";
 import { previewImage } from "@/lib/social-preview";
 
 const firstContentImage = (content: string) => {
@@ -25,11 +26,6 @@ const absoluteImage = (source: string | null | undefined, updatedAt?: string | n
   return url.toString();
 };
 
-const schemaDate = (value: string | null | undefined) => {
-  if (!value) return undefined;
-  if (/^\d{4}-\d{2}-\d{2}T/.test(value) && !Number.isNaN(new Date(value).getTime())) return new Date(value).toISOString();
-  return /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : undefined;
-};
 
 const articleSources = (value: unknown) => {
   try {
@@ -90,14 +86,7 @@ export const Route = createFileRoute("/noticias/$slug")({
       links: [{ rel: "canonical", href: canonical }],
       scripts: [{
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org", "@type": "NewsArticle", headline: socialTitle.replace(/\s+/g, " ").trim(), description: desc,
-          datePublished: schemaDate(p.published_at), dateModified: schemaDate(p.updated_at), image: [image], url: canonical,
-          mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-          author: { "@type": p.author === "Redação InvesteBTC" ? "Organization" : "Person", name: p.author },
-          publisher: { "@type": "Organization", name: site, url: base, logo: { "@type": "ImageObject", url: `${base}/${abc ? "abc24horas-logo-transparent.png" : "investbtc-logo.png"}` } },
-          ...(sources.some((source) => source.url) ? { isBasedOn: sources.filter((source) => source.url).map((source) => ({ "@type": "CreativeWork", name: source.name, url: source.url })) } : {}),
-        }),
+        children: serializeJsonLd(articleSchema({title:p.title,description:desc,url:canonical,image,author:p.author,published:p.published_at,modified:p.updated_at,category:p.category as {name:string;slug:string}|null,sources,abc})),
       }],
     };
   },
@@ -128,6 +117,7 @@ function Article() {
   }, [p.id,allowStats]);
 
   const share = async (net: string) => {
+    if (!abcArticle) trackPublicEvent("share_click",net);
     const url = window.location.href;
     const t = encodeURIComponent(p.title);
     const u = encodeURIComponent(url);

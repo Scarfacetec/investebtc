@@ -44,7 +44,7 @@ describe("sitemaps", () => {
     expect(document).toContain("Mercado &amp; Bitcoin");
     expect(document).toContain("<news:title>Mercado &amp; Bitcoin ");
     expect(document).not.toContain("Mercado   ");
-    expect(document).not.toContain("x".repeat(111));
+    expect(document).toContain("x".repeat(130));
     expect(
       new DOMParser().parseFromString(document, "application/xml").querySelector("parsererror"),
     ).toBeNull();

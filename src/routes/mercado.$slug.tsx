@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getListing } from "@/lib/public.functions";
 import { Listing } from "@/components/site/Listing";
 import { absoluteUrl } from "@/lib/format";
+import { collectionSchema, serializeJsonLd } from "@/lib/news-seo";
 import { socialPreviewMeta } from "@/lib/social-preview";
 
 export const Route = createFileRoute("/mercado/$slug")({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/mercado/$slug")({
       { name: "description", content: `Notícias e análises sobre ${n} na InvesteBTC.` },
       ...socialPreviewMeta({abc:false,title:`${n} — InvesteBTC`,description:`Tudo o que acontece em ${n}.`,path:url}),
       ...(!loaderData?.posts.length ? [{ name: "robots", content: "noindex,follow" }] : []),
-    ], links: [{ rel: "canonical", href: url }] };
+    ], links: [{ rel: "canonical", href: url }], scripts:[{type:"application/ld+json",children:serializeJsonLd(collectionSchema(`Notícias sobre ${n}`,url,loaderData?.posts??[],false))}] };
   },
   component: () => {
     const r = Route.useLoaderData();

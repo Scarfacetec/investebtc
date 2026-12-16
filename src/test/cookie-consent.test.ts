@@ -1,11 +1,17 @@
 import {beforeEach,describe,expect,it} from "vitest";
-import {CONSENT_KEY,CONSENT_MAX_AGE,configurePublicTracking,GA_ID,isPrivatePath,loadAdvertising,parseCookieChoice,readCookieChoice,saveCookieChoice,trackPublicPage} from "../lib/cookie-consent";
+import {CONSENT_KEY,CONSENT_MAX_AGE,configurePublicTracking,GA_ID,isPrivatePath,loadAdvertising,parseCookieChoice,readCookieChoice,saveCookieChoice,trackPublicPage,trackPublicEvent} from "../lib/cookie-consent";
 const now=Date.now();
 const sample={version:1 as const,analytics:true,advertising:false,savedAt:now};
 beforeEach(()=>{
  window.localStorage.clear();
  document.querySelectorAll('script[data-investe-analytics],script[data-investe-advertising]').forEach(e=>e.remove());
  for(const key of ['gtag','dataLayer','__investeGaConfigured',`ga-disable-${GA_ID}`])delete (window as unknown as Record<string,unknown>)[key];
+});
+it('only emits allowlisted events with consent and without contact content',()=>{
+  trackPublicEvent('contact_click','whatsapp');expect((window as unknown as {dataLayer?:unknown[]}).dataLayer).toBeUndefined();
+  configurePublicTracking(saveCookieChoice(true,false),'/');trackPublicEvent('contact_request_prepared','whatsapp');trackPublicEvent('contact_click','secret message');
+  const commands=(window as unknown as {dataLayer:ArrayLike<unknown>[]}).dataLayer.map(command=>Array.from(command));
+  expect(commands.filter(a=>a[0]==='event')).toEqual([['event','contact_request_prepared',{channel:'whatsapp',send_to:GA_ID,page_location:location.origin+location.pathname}]]);
 });
 describe('Cookie decisions and tracking gates',()=>{
  it('rejects missing, corrupt, future and expired choices',()=>{

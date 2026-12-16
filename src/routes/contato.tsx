@@ -9,6 +9,7 @@ import {Label} from "@/components/ui/label";
 import {absoluteUrl,SITE,whatsappUrl} from "@/lib/format";
 import {contactSchema,contactWhatsAppMessage,CONTACT_KINDS} from "@/lib/contact";
 import {SocialIcon} from "@/components/site/SocialIcon";
+import {trackPublicEvent} from '@/lib/cookie-consent';
 import {socialPreviewMeta} from "@/lib/social-preview";
 
 export const Route=createFileRoute("/contato")({
@@ -24,7 +25,7 @@ export function Contact(){
     <div className="min-w-0">
       <span className="kicker">Contato da redação</span><h1 className="headline mt-2 text-4xl text-navy">Fale com a InvesteBTC</h1>
       <p className="mt-4 leading-relaxed text-muted-foreground">Envie sua sugestão, mensagem ou proposta comercial pelo WhatsApp <strong>{SITE.whatsappLabel}</strong>.</p>
-      <form action={SITE.whatsapp} method="get" target="_blank" rel="noopener noreferrer" aria-label="Contato pelo WhatsApp" className="mt-6 space-y-4" onSubmit={event=>{const result=contactSchema.safeParse(f);if(!result.success){event.preventDefault();toast.error(result.error.issues[0]?.message??"Verifique os campos.");}}}>
+      <form action={SITE.whatsapp} method="get" target="_blank" rel="noopener noreferrer" aria-label="Contato pelo WhatsApp" className="mt-6 space-y-4" onSubmit={event=>{const result=contactSchema.safeParse(f);if(!result.success){event.preventDefault();toast.error(result.error.issues[0]?.message??"Verifique os campos.");}else{trackPublicEvent("contact_request_prepared","whatsapp");}}}>
         <input type="hidden" name="text" value={contactWhatsAppMessage(f)}/>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Assunto">{Object.entries(CONTACT_KINDS).map(([value,label])=><button key={value} type="button" aria-pressed={f.kind===value} onClick={()=>setF({...f,kind:value as typeof f.kind})} className={`rounded-sm px-3 py-2 font-display text-xs font-bold ${f.kind===value?"bg-accent text-accent-foreground":"bg-muted text-navy"}`}>{label}</button>)}</div>
         <div><Label htmlFor="contact-name">Nome</Label><Input id="contact-name" required minLength={2} maxLength={120} autoComplete="name" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></div>
